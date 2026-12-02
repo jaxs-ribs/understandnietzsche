@@ -42,54 +42,35 @@ a { min-height: 54px; display: grid; grid-template-columns: 1fr auto; gap: 0 0.6
 .continue b { font-weight: 500; font-size: 1.1em; }
 .continue small { display: block; color: var(--muted); font-style: italic; font-size: 0.8em; margin-top: 0.2em; }
 
-.hook { margin: 2.2em 0 0; display: grid; gap: 0.6em; }
-.label { font-variant-caps: all-small-caps; letter-spacing: 0.14em; font-size: 0.8em; color: var(--muted); }
-.wall { margin: 0 0 1.6em; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
-.lines { margin: 0; line-height: 1.5; }
-.lines span { display: block; padding-left: calc(var(--i) * 1.1em); text-indent: -0.6em; margin-left: 0.6em; }
-.about { margin: 2.2em 0 0; display: grid; gap: 0.8em; color: var(--muted); font-size: 0.9em; }
-.about p { margin: 0; }
-.about a, .foot a { display: inline; min-height: 0; padding: 0; color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
-kbd { font-family: inherit; font-size: 0.85em; border: 1px solid var(--rule); border-radius: 4px; padding: 0 0.3em; }
-h1 { font-size: 2.2em; }
+.intro { margin: 0 0 2em; display: grid; gap: 0.9em; font-size: 0.85em; color: var(--muted); }
+.intro p { margin: 0; }
+.wall { font-style: italic; }
+.lines { color: var(--ink); line-height: 1.45; border-left: 1px solid var(--rule); padding-left: 0.8em; }
+.lines span { display: block; padding-left: calc(var(--i) * 1em); }
+.intro a, .foot a { display: inline; min-height: 0; padding: 0; color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
 .foot { margin-top: 2em; text-align: center; color: var(--muted); font-size: 0.78em; font-style: italic; }
 </style>
 </head>
 <body>
 <main>
-  <h1>Understand Nietzsche</h1>
-  <section class="hook">
-    <div class="label">As printed</div>
-    <p class="wall">Supposing that Truth is a woman—what then? Is there not ground for suspecting that all philosophers, in so far as they have been dogmatists, have failed to understand women—that the terrible seriousness and clumsy importunity with which they have usually paid their addresses to Truth, have been unskilled and unseemly methods for winning a woman?</p>
-    <div class="label">In lines</div>
-    <p class="lines"><span style="--i:0">Supposing</span>
-<span style="--i:1">that Truth is a woman—what then?</span>
-<span style="--i:0">Is there not</span>
+  <div class="name">Understand Nietzsche</div>
+  <h1>The Works</h1>
+  <div class="sub">each sentence laid out by its grammar</div>
+  <span class="orn"></span>
+  <section class="intro">
+    <p>Nietzsche’s sentences nest clause inside clause, and as printed they are hard to parse:</p>
+    <p class="wall">Is there not ground for suspecting that all philosophers, in so far as they have been dogmatists, have failed to understand women—</p>
+    <p>Here every sentence is broken where its grammar breaks, and what depends on a phrase sits indented under it:</p>
+    <p class="lines"><span style="--i:0">Is there not</span>
 <span style="--i:1">ground</span>
 <span style="--i:2">for suspecting</span>
 <span style="--i:3">that all philosophers,</span>
 <span style="--i:4">in so far as they have been dogmatists,</span>
 <span style="--i:3">have failed</span>
 <span style="--i:4">to understand</span>
-<span style="--i:5">women—</span>
-<span style="--i:1">that the terrible seriousness</span>
-<span style="--i:0">and</span>
-<span style="--i:1">clumsy importunity</span>
-<span style="--i:2">with which they have usually paid</span>
-<span style="--i:3">their addresses</span>
-<span style="--i:3">to Truth,</span>
-<span style="--i:0">have been</span>
-<span style="--i:2">unskilled</span>
-<span style="--i:1">and</span>
-<span style="--i:2">unseemly</span>
-<span style="--i:1">methods for winning</span>
-<span style="--i:2">a woman?</span></p>
+<span style="--i:5">women—</span></p>
+    <p>Arrow keys or space turn the page; on a phone, tap the right edge. The translations are in the public domain, and so is this site: if it goes down, <a href="https://github.com/jaxs-ribs/understandnietzsche">copy it</a> and put it up again.</p>
   </section>
-  <section class="about">
-    <p>Every sentence of his books, laid out like this. <kbd>→</kbd> or <kbd>space</kbd> turns the page, <kbd>t</kbd> switches to plain text. On a phone, tap the right edge.</p>
-    <p>The translations are in the public domain, and so is this site. If it goes down, <a href="https://github.com/jaxs-ribs/understandnietzsche">copy it</a> and put it up again.</p>
-  </section>
-  <span class="orn"></span>
   <a id="continue" class="continue" hidden></a>
   <ol id="list"></ol>
   <div class="foot">Translations from the Complete Works, edited by Oscar Levy, via <a href="https://www.gutenberg.org/ebooks/author/779">Project Gutenberg</a>.</div>
