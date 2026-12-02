@@ -6,34 +6,37 @@
 <title>Understand Nietzsche</title>
 <meta name="description" content="Nietzsche’s books, every sentence laid out by its grammar.">
 <style>
-/* The front page: one example sentence, then every book. Same type and paper as the reader. */
+/* The front page: one sentence, as printed or in sense lines, then every book. The sense lines
+   are drawn as the reader draws them (reader.html: .piece, .l, the guides). */
 @font-face { font-family: "Literata"; src: url("fonts/Literata[opsz,wght].ttf") format("truetype"); font-weight: 200 900; font-style: normal; font-display: block; }
 @font-face { font-family: "Literata"; src: url("fonts/Literata-Italic[opsz,wght].ttf") format("truetype"); font-weight: 200 900; font-style: italic; font-display: block; }
 :root {
-  --paper: #f7f5ef; --ink: #161514; --muted: #5a5650; --rule: rgba(22, 21, 20, 0.16);
+  --paper: #f7f5ef; --ink: #161514; --muted: #5a5650; --rule: rgba(22, 21, 20, 0.16); --guide: rgba(22, 21, 20, 0.5); --step: 1.05em;
   font-family: "Literata", "Iowan Old Style", Charter, Georgia, serif; font-optical-sizing: auto;
 }
-:root[data-theme="dark"] { --paper: #121110; --ink: #ece7db; --muted: #a8a194; --rule: rgba(236, 231, 219, 0.18); color-scheme: dark; }
+:root[data-theme="dark"] { --paper: #121110; --ink: #ece7db; --muted: #a8a194; --rule: rgba(236, 231, 219, 0.18); --guide: rgba(236, 231, 219, 0.5); color-scheme: dark; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-size: 17px; line-height: 1.5; }
-main { max-width: 46rem; margin: 0 auto; padding: 7vh 40px 96px; }
+main { max-width: 46rem; margin: 0 auto; padding: 9vh 40px 96px; }
 p { margin: 0; }
 a { color: inherit; text-decoration: none; }
 
-.head { display: flex; align-items: center; justify-content: space-between; gap: 1em; margin-bottom: 1.2em; }
-.say { color: var(--muted); font-style: italic; font-size: 0.88em; }
-.toggle { display: inline-flex; border: 1px solid var(--ink); border-radius: 999px; padding: 2px; flex: none; }
-.toggle button { font: inherit; font-size: 0.82em; color: inherit; background: none; border: 0; padding: 0.25em 1em; border-radius: 999px; cursor: pointer; }
-.toggle button.on { background: var(--ink); color: var(--paper); }
-:root[data-theme="dark"] .toggle { border-color: var(--rule); }
-:root[data-theme="dark"] .toggle button.on { background: rgba(236, 231, 219, 0.14); color: var(--ink); }
-.wall { max-width: 36em; }
-.lines { line-height: 1.24; padding-left: 1.1em; border-left: 1px solid var(--rule); }
-.lines span { display: block; padding-left: calc(var(--i) * 1.35em + 1em); text-indent: -1em; }
-.source { margin-top: 1.1em; color: var(--muted); font-size: 0.82em; font-variant-caps: all-small-caps; letter-spacing: 0.08em; }
+.say { color: var(--muted); font-style: italic; font-size: 0.88em; margin-bottom: 1.2em; }
+.example { font-size: 1.06em; }
+.wall { max-width: 34em; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.sense { line-height: 1.36; }
+.piece { position: relative; }
+.piece + .piece { margin-top: 0.3em; }
+.l { padding-left: calc(var(--lv) * var(--step) + 1.2em); text-indent: -1.2em; }
+svg.guides { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+svg.guides path { fill: none; stroke: var(--guide); stroke-width: 1; shape-rendering: crispEdges; }
+.under { display: flex; align-items: baseline; justify-content: space-between; gap: 1em; margin-top: 1.3em; }
+.switch { font: inherit; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: var(--guide); }
+.switch:hover { text-decoration-color: var(--ink); }
+.source { color: var(--muted); font-size: 0.82em; font-variant-caps: all-small-caps; letter-spacing: 0.08em; }
 
-.shelf { margin-top: 7em; }
+.shelf { margin-top: 6em; }
 .continue { display: flex; align-items: baseline; gap: 0.8em; margin-bottom: 3em; padding: 0.8em 1em; border: 1px solid var(--ink); border-radius: 8px; }
 .continue .k, .period { font-variant-caps: all-small-caps; letter-spacing: 0.12em; color: var(--muted); font-size: 0.85em; }
 .continue b { font-weight: 500; }
@@ -53,47 +56,15 @@ ol { list-style: none; padding: 0; margin: 0; }
 </head>
 <body>
 <main>
-  <div class="head">
-    <p class="say">Nietzsche’s sentences are hard to parse as printed:</p>
-    <span class="toggle" role="group" aria-label="Layout">
-      <button id="as-prose" type="button" class="on">Text</button><button id="as-lines" type="button">Sense lines</button>
-    </span>
+  <p class="say">Nietzsche’s sentences are hard to parse as printed. Try this one:</p>
+  <div class="example">
+    <p class="wall" id="wall">The standpoint of utility is as alien and as inapplicable as it could possibly be, when we have to deal with so volcanic an effervescence of supreme values, creating and demarcating as they do a hierarchy within themselves: it is at this juncture that one arrives at an appreciation of the contrast to that tepid temperature, which is the presupposition on which every combination of worldly wisdom and every calculation of practical expediency is always based—and not for one occasional, not for one exceptional instance, but chronically.</p>
+    <div class="sense" id="sense" hidden></div>
   </div>
-  <p class="wall" id="wall">The standpoint of utility is as alien and as inapplicable as it could possibly be, when we have to deal with so volcanic an effervescence of supreme values, creating and demarcating as they do a hierarchy within themselves: it is at this juncture that one arrives at an appreciation of the contrast to that tepid temperature, which is the presupposition on which every combination of worldly wisdom and every calculation of practical expediency is always based—and not for one occasional, not for one exceptional instance, but chronically.</p>
-  <p class="lines" id="lines" hidden><span style="--i:0">The standpoint</span>
-<span style="--i:1">of utility</span>
-<span style="--i:0">is</span>
-<span style="--i:2">as alien</span>
-<span style="--i:1">and</span>
-<span style="--i:2">as inapplicable</span>
-<span style="--i:3">as it could possibly be,</span>
-<span style="--i:1">when we have to deal</span>
-<span style="--i:2">with so volcanic an effervescence</span>
-<span style="--i:3">of supreme values,</span>
-<span style="--i:3">creating</span>
-<span style="--i:2">and</span>
-<span style="--i:3">demarcating</span>
-<span style="--i:4">as they</span>
-<span style="--i:4">do a hierarchy</span>
-<span style="--i:5">within themselves:</span>
-<span style="--i:0">it is at this juncture</span>
-<span style="--i:1">that one arrives</span>
-<span style="--i:2">at an appreciation</span>
-<span style="--i:3">of the contrast</span>
-<span style="--i:4">to that tepid temperature,</span>
-<span style="--i:5">which is the presupposition</span>
-<span style="--i:8">on which every combination</span>
-<span style="--i:9">of worldly wisdom</span>
-<span style="--i:7">and</span>
-<span style="--i:8">every calculation</span>
-<span style="--i:9">of practical expediency</span>
-<span style="--i:6">is always based—</span>
-<span style="--i:7">and</span>
-<span style="--i:8">not for one occasional,</span>
-<span style="--i:8">not for one exceptional instance,</span>
-<span style="--i:7">but</span>
-<span style="--i:8">chronically.</span></p>
-  <p class="source">On the Genealogy of Morals · First Essay · § 2</p>
+  <div class="under">
+    <button class="switch" id="switch" type="button">Read it in sense lines →</button>
+    <span class="source">On the Genealogy of Morals · First Essay · § 2</span>
+  </div>
 
   <section class="shelf">
     <a id="continue" class="continue" hidden></a>
@@ -101,50 +72,104 @@ ol { list-style: none; padding: 0; margin: 0; }
   </section>
 
   <footer class="foot">
-    <p>→ or space turns the page, t switches to plain text.</p>
+    <p>In a book, → or space turns the page and t switches between text and sense lines.</p>
     <p>The translations, edited by Oscar Levy, are public domain, from <a href="https://www.gutenberg.org/ebooks/author/779">Project Gutenberg</a>. So is this site: if it goes down, <a href="https://github.com/jaxs-ribs/understandnietzsche">copy it</a> and put it back up.</p>
   </footer>
 </main>
-<script id="books" type="application/json">[{"slug": "birth-of-tragedy", "title": "The Birth of Tragedy; or, Hellenism and Pessimism", "year": "1872", "period": "Early", "words": 53231}, {"slug": "educational-institutions", "title": "On the Future of our Educational Institutions; Homer and Classical Philology", "year": "1872", "period": "Early", "words": 43266}, {"slug": "early-greek-philosophy", "title": "Early Greek Philosophy & Other Essays", "year": "1871–73", "period": "Early", "words": 47174}, {"slug": "thoughts-out-of-season-1", "title": "Thoughts out of Season, Part I", "year": "1873–76", "period": "Early", "words": 61230}, {"slug": "thoughts-out-of-season-2", "title": "Thoughts Out of Season, Part II", "year": "1874", "period": "Early", "words": 55028}, {"slug": "human-all-too-human-1", "title": "Human, All-Too-Human: A Book for Free Spirits, Part 1", "year": "1878", "period": "Middle", "words": 91417}, {"slug": "human-all-too-human-2", "title": "Human, All-Too-Human: A Book for Free Spirits, Part 2", "year": "1879–80", "period": "Middle", "words": 83818}, {"slug": "dawn-of-day", "title": "The Dawn of Day", "year": "1881", "period": "Middle", "words": 95059}, {"slug": "joyful-wisdom", "title": "The Joyful Wisdom (\"La Gaya Scienza\")", "year": "1882", "period": "Middle", "words": 80977}, {"slug": "zarathustra", "title": "Thus Spake Zarathustra: A Book for All and None", "year": "1883–85", "period": "Late", "words": 109011}, {"slug": "beyond-good-and-evil", "title": "Beyond Good and Evil", "year": "1886", "period": "Late", "words": 62013}, {"slug": "genealogy-of-morals", "title": "The Genealogy of Morals", "year": "1887", "period": "Late", "words": 55351}, {"slug": "case-of-wagner", "title": "The Case of Wagner", "year": "1888", "period": "Late", "words": 45647}, {"slug": "twilight-of-the-idols", "title": "The Twilight of the Idols; or, How to Philosophize with the Hammer. The Antichrist", "year": "1888", "period": "Late", "words": 69762}, {"slug": "ecce-homo", "title": "Ecce Homo", "year": "1888", "period": "Late", "words": 38418}, {"slug": "will-to-power-1", "title": "The Will to Power: An Attempted Transvaluation of All Values. Book I and II", "year": "notes, 1883–88", "period": "Late", "words": 84426}, {"slug": "will-to-power-2", "title": "The Will to Power: An Attempted Transvaluation of All Values. Book III and IV", "year": "notes, 1883–88", "period": "Late", "words": 98088}]</script>
+<script id="example" type="application/json">[[[0, [["The standpoint", false]]], [1, [["of utility", false]]], [0, [["is", false]]], [1, [["as alien", false]]], [1, [["and as inapplicable", false]]], [2, [["as it could possibly be,", false]]], [1, [["when we have to deal", false]]], [2, [["with so volcanic an effervescence", false]]], [3, [["of supreme values,", false]]], [3, [["creating and demarcating", false]]], [4, [["as they do", false]]], [4, [["a hierarchy", false]]], [5, [["within themselves:", false]]]], [[0, [["it is at this juncture", false]]], [1, [["that one arrives", false]]], [2, [["at an appreciation", false]]], [3, [["of the contrast", false]]], [4, [["to that tepid temperature,", false]]], [5, [["which is the presupposition", false]]], [6, [["on which every combination", false]]], [7, [["of worldly wisdom", false]]], [6, [["and every calculation", false]]], [7, [["of practical expediency", false]]], [6, [["is always based—", false]]], [7, [["and not for one occasional,", false]]], [7, [["not for one exceptional instance,", false]]], [7, [["but chronically.", false]]]]]</script>
+<script id="books" type="application/json">[{"slug": "birth-of-tragedy", "title": "The Birth of Tragedy: Hellenism and Pessimism", "year": "1872", "period": "Early", "words": 53231}, {"slug": "educational-institutions", "title": "On the Future of Our Educational Institutions: with Homer and Classical Philology", "year": "1872", "period": "Early", "words": 43266}, {"slug": "early-greek-philosophy", "title": "Early Greek Philosophy: and Other Essays", "year": "1871–73", "period": "Early", "words": 47174}, {"slug": "thoughts-out-of-season-1", "title": "Thoughts Out of Season: Part I", "year": "1873–76", "period": "Early", "words": 61230}, {"slug": "thoughts-out-of-season-2", "title": "Thoughts Out of Season: Part II", "year": "1874", "period": "Early", "words": 55028}, {"slug": "human-all-too-human-1", "title": "Human, All-Too-Human: A Book for Free Spirits, Part I", "year": "1878", "period": "Middle", "words": 91417}, {"slug": "human-all-too-human-2", "title": "Human, All-Too-Human: A Book for Free Spirits, Part II", "year": "1879–80", "period": "Middle", "words": 83818}, {"slug": "dawn-of-day", "title": "The Dawn of Day", "year": "1881", "period": "Middle", "words": 95059}, {"slug": "joyful-wisdom", "title": "The Joyful Wisdom: La Gaya Scienza", "year": "1882", "period": "Middle", "words": 80977}, {"slug": "zarathustra", "title": "Thus Spake Zarathustra: A Book for All and None", "year": "1883–85", "period": "Late", "words": 109011}, {"slug": "beyond-good-and-evil", "title": "Beyond Good and Evil", "year": "1886", "period": "Late", "words": 62013}, {"slug": "genealogy-of-morals", "title": "The Genealogy of Morals", "year": "1887", "period": "Late", "words": 55351}, {"slug": "case-of-wagner", "title": "The Case of Wagner", "year": "1888", "period": "Late", "words": 45647}, {"slug": "twilight-of-the-idols", "title": "The Twilight of the Idols: with The Antichrist", "year": "1888", "period": "Late", "words": 69762}, {"slug": "ecce-homo", "title": "Ecce Homo", "year": "1888", "period": "Late", "words": 38418}, {"slug": "will-to-power-1", "title": "The Will to Power: Books I and II", "year": "notes, 1883–88", "period": "Late", "words": 84426}, {"slug": "will-to-power-2", "title": "The Will to Power: Books III and IV", "year": "notes, 1883–88", "period": "Late", "words": 98088}]</script>
 <script>
 "use strict";
-const BOOKS = JSON.parse(document.getElementById("books").textContent) || [];
+const $ = (id) => document.getElementById(id);
 const get = (key) => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
 document.documentElement.dataset.theme = get("reader:theme") || "light";
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-const curly = (t) => t.replace(/"(?=\w)/g, "“").replace(/"/g, "”");
+
+/* ---------- the example, drawn as the reader draws sense lines ---------- */
+const EXAMPLE = JSON.parse($("example").textContent);
+for (const lines of EXAMPLE) {
+  const block = el("div", "piece");
+  for (const [lv, segs] of lines) {
+    const line = el("div", "l", segs.map(([t]) => t).join(""));
+    line.style.setProperty("--lv", lv);
+    line.dataset.lv = lv;
+    block.append(line);
+  }
+  $("sense").append(block);
+}
+/* the guides (from reader.html): a thin line from a phrase down to the phrases that hang on it
+   from two or more lines away, with a tick at each */
+function guides(block) {
+  block.querySelector("svg")?.remove();
+  const lines = [...block.querySelectorAll(":scope > .l")];
+  if (lines.length < 3) return;
+  const base = block.getBoundingClientRect();
+  const geo = lines.map((l) => {
+    const range = document.createRange();
+    range.selectNodeContents(l);
+    const r = range.getClientRects()[0] || l.getBoundingClientRect();
+    return { lv: +l.dataset.lv, x: Math.round(r.left - base.left), bottom: r.bottom - base.top, mid: Math.round((r.top + r.bottom) / 2 - base.top) + 0.5 };
+  });
+  const kids = new Map();
+  geo.forEach((g, i) => {
+    if (!g.lv) return;
+    for (let j = i - 1; j >= 0; j--) {
+      if (geo[j].lv === g.lv - 1) { if (!kids.has(j)) kids.set(j, []); kids.get(j).push(i); return; }
+      if (geo[j].lv < g.lv - 1) return;
+    }
+  });
+  let d = "";
+  for (const [p, cs] of kids) {
+    if (cs[cs.length - 1] === p + 1) continue;
+    const x = geo[p].x + 3.5, y0 = Math.round(geo[p].bottom) + 1;
+    d += `M${x} ${y0}V${geo[cs[cs.length - 1]].mid}`;
+    for (const c of cs) { const end = geo[c].x - 7; if (end > x + 2) d += `M${x} ${geo[c].mid}H${end}`; }
+  }
+  if (!d) return;
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("class", "guides");
+  svg.setAttribute("aria-hidden", "true");
+  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  path.setAttribute("d", d);
+  svg.append(path);
+  block.prepend(svg);
+}
+let lined = false;
+function show(lines) {
+  lined = lines;
+  $("wall").hidden = lines;
+  $("sense").hidden = !lines;
+  $("switch").textContent = lines ? "← Back to the text" : "Read it in sense lines →";
+  if (lines) for (const b of $("sense").querySelectorAll(".piece")) guides(b);
+}
+$("switch").addEventListener("click", () => show(!lined));
+document.addEventListener("keydown", (e) => {
+  if (e.key === "t" && !e.metaKey && !e.ctrlKey && !e.altKey) show(!lined);
+});
+document.fonts.ready.then(() => { if (lined) show(true); });
+
+/* ---------- the shelf ---------- */
+const BOOKS = JSON.parse($("books").textContent) || [];
 const percent = (x) => (x >= 0.01 ? Math.round(x * 100) + "%" : "");
-/* the book read last, where it was left */
 const last = get("reader:last");
-if (last && BOOKS.some((b) => b.slug === last.slug)) {
-  const c = document.getElementById("continue");
-  c.href = last.slug + ".html";
-  c.append(el("span", "k", "Continue"), el("b", null, curly(last.title.replace(/[:;] .*$/, ""))));
-  c.append(el("small", null, [last.where, last.n != null ? "§ " + last.n : "", percent(get(last.slug + ":done"))].filter(Boolean).join(" · ")));
+const lastBook = last && BOOKS.find((b) => b.slug === last.slug);
+if (lastBook) {
+  const c = $("continue");
+  c.href = lastBook.slug + ".html";
+  c.append(el("span", "k", "Continue"), el("b", null, lastBook.title.split(": ")[0]));
+  c.append(el("small", null, [last.where, last.n != null ? "§ " + last.n : "", percent(get(lastBook.slug + ":done"))].filter(Boolean).join(" · ")));
   c.hidden = false;
 }
-/* the example: as printed, or in sense lines (t, as in the reader) */
-const show = (lines) => {
-  document.getElementById("wall").hidden = lines;
-  document.getElementById("lines").hidden = !lines;
-  document.getElementById("as-prose").classList.toggle("on", !lines);
-  document.getElementById("as-lines").classList.toggle("on", lines);
-};
-document.getElementById("as-prose").addEventListener("click", () => show(false));
-document.getElementById("as-lines").addEventListener("click", () => show(true));
-document.addEventListener("keydown", (e) => {
-  if (e.key === "t" && !e.metaKey && !e.ctrlKey && !e.altKey) show(document.getElementById("lines").hidden);
-});
-const list = document.getElementById("list");
+const list = $("list");
 let period = null;
 for (const b of BOOKS) {
   if (b.period !== period) list.append(el("li", "period", (period = b.period) + " works"));
   const a = el("a", "row");
   a.href = b.slug + ".html";
-  const [main, ...rest] = curly(b.title).split(/[:;] /);  // "Thus Spake Zarathustra: A Book for All and None"
+  const [main, sub] = b.title.split(": ");
   const t = el("span");
   t.append(el("b", null, main));
-  if (rest.length) t.append(el("em", null, rest.join(" · ").replace(/^or, /, "")));
+  if (sub) t.append(el("em", null, sub));
   const pages = Math.max(10, Math.round(b.words / 300 / 10) * 10);   // a printed page holds about 300 words
   a.append(t, el("span", "y", b.year), el("span", "n", [pages + " pages", percent(get(b.slug + ":done"))].filter(Boolean).join(" · ")));
   const li = el("li");
