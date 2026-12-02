@@ -18,7 +18,7 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-size: 20px; line-height: 1.4; -webkit-tap-highlight-color: transparent; }
-main { max-width: 36rem; margin: 0 auto; padding: max(12vh, 40px, env(safe-area-inset-top)) max(20px, 4vw, env(safe-area-inset-right)) 64px max(20px, 4vw, env(safe-area-inset-left)); }
+main { max-width: 36rem; margin: 0 auto; padding: max(8vh, 32px, env(safe-area-inset-top)) max(20px, 4vw, env(safe-area-inset-right)) 64px max(20px, 4vw, env(safe-area-inset-left)); }
 ol { list-style: none; padding: 0; margin: 0; }
 li { border-top: 1px solid var(--rule); }
 li:last-child { border-bottom: 1px solid var(--rule); }
@@ -41,8 +41,8 @@ a { min-height: 54px; display: grid; grid-template-columns: 1fr auto; gap: 0 0.6
 .intro { margin: 0 0 3.2em; display: grid; gap: 1.1em; }
 .intro p { margin: 0; }
 .say { color: var(--muted); font-size: 0.8em; font-style: italic; }
-.wall, .lines { font-size: 0.9em; line-height: 1.5; }
-.lines { padding-left: 0.9em; border-left: 1px solid var(--rule); }
+.wall, .lines { font-size: 0.85em; line-height: 1.5; }
+.lines { line-height: 1.34; padding-left: 0.9em; border-left: 1px solid var(--rule); }
 .lines span { display: block; padding-left: calc(var(--i) * var(--step, 1.1em) + var(--hang, 1em)); text-indent: calc(-1 * var(--hang, 1em)); }
 @media (max-width: 480px) { .wall, .lines { font-size: 0.85em; } .lines { --step: 1em; --hang: 0.6em; padding-left: 0.6em; } }
 .foot { margin-top: 3em; display: grid; gap: 0.3em; color: var(--muted); font-size: 0.75em; font-style: italic; }
@@ -54,18 +54,27 @@ a { min-height: 54px; display: grid; grid-template-columns: 1fr auto; gap: 0 0.6
 <main>
   <section class="intro">
     <p class="say">Nietzsche’s sentences are hard to parse as printed:</p>
-    <p class="wall">When a man finds it necessary, as Socrates did, to create a tyrant out of reason, there is no small danger that something else wishes to play the tyrant.</p>
+    <p class="wall">When, perhaps, with a view to the advancement of knowledge, we are able to enter into communication with the inhabitants of other stars, and when, during thousands of years, wisdom will have been carried from star to star, the enthusiasm of knowledge may rise to such a dizzy height!</p>
     <p class="say">The same sentence, broken where its grammar breaks:</p>
-    <p class="lines"><span style="--i:1">When a man finds</span>
-<span style="--i:2">it necessary,</span>
-<span style="--i:3">as Socrates did,</span>
-<span style="--i:3">to create</span>
-<span style="--i:4">a tyrant</span>
-<span style="--i:4">out of reason,</span>
-<span style="--i:0">there is no small danger</span>
-<span style="--i:1">that something else wishes</span>
-<span style="--i:2">to play</span>
-<span style="--i:3">the tyrant.</span></p>
+    <p class="lines"><span style="--i:2">When, perhaps, with a view</span>
+<span style="--i:3">to the advancement</span>
+<span style="--i:4">of knowledge,</span>
+<span style="--i:2">we are able</span>
+<span style="--i:3">to enter</span>
+<span style="--i:4">into communication</span>
+<span style="--i:5">with the inhabitants</span>
+<span style="--i:6">of other stars,</span>
+<span style="--i:1">and</span>
+<span style="--i:3">when, during thousands</span>
+<span style="--i:4">of years,</span>
+<span style="--i:3">wisdom</span>
+<span style="--i:2">will have been carried</span>
+<span style="--i:3">from star</span>
+<span style="--i:3">to star,</span>
+<span style="--i:0">the enthusiasm</span>
+<span style="--i:1">of knowledge</span>
+<span style="--i:0">may rise</span>
+<span style="--i:1">to such a dizzy height!</span></p>
   </section>
   <a id="continue" class="continue" hidden></a>
   <ol id="list"></ol>
