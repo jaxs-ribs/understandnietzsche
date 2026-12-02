@@ -18,11 +18,7 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-size: 20px; line-height: 1.4; -webkit-tap-highlight-color: transparent; }
-main { max-width: 38rem; margin: 0 auto; padding: max(48px, env(safe-area-inset-top)) max(24px, 4vw) 56px; }
-.name { font-variant-caps: all-small-caps; letter-spacing: 0.16em; color: var(--muted); font-size: 1em; text-align: center; }
-h1 { font-weight: 500; font-size: 2em; line-height: 1.15; margin: 0.25em 0 0.2em; text-align: center; letter-spacing: 0.005em; }
-.sub { text-align: center; font-style: italic; color: var(--muted); font-size: 0.85em; }
-.orn { display: block; width: 2.4em; height: 1px; background: var(--ink); opacity: 0.5; margin: 1.6em auto 1.8em; }
+main { max-width: 36rem; margin: 0 auto; padding: max(12vh, 40px, env(safe-area-inset-top)) max(20px, 4vw, env(safe-area-inset-right)) 64px max(20px, 4vw, env(safe-area-inset-left)); }
 ol { list-style: none; padding: 0; margin: 0; }
 li { border-top: 1px solid var(--rule); }
 li:last-child { border-bottom: 1px solid var(--rule); }
@@ -42,25 +38,24 @@ a { min-height: 54px; display: grid; grid-template-columns: 1fr auto; gap: 0 0.6
 .continue b { font-weight: 500; font-size: 1.1em; }
 .continue small { display: block; color: var(--muted); font-style: italic; font-size: 0.8em; margin-top: 0.2em; }
 
-.intro { margin: 0 0 2em; display: grid; gap: 0.9em; font-size: 0.85em; color: var(--muted); }
+.intro { margin: 0 0 3.2em; display: grid; gap: 1.1em; }
 .intro p { margin: 0; }
-.wall { font-style: italic; }
-.lines { color: var(--ink); line-height: 1.45; border-left: 1px solid var(--rule); padding-left: 0.8em; }
-.lines span { display: block; padding-left: calc(var(--i) * 1em); }
-.intro a, .foot a { display: inline; min-height: 0; padding: 0; color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
-.foot { margin-top: 2em; text-align: center; color: var(--muted); font-size: 0.78em; font-style: italic; }
+.say { color: var(--muted); font-size: 0.8em; font-style: italic; }
+.wall, .lines { font-size: 0.9em; line-height: 1.5; }
+.lines { padding-left: 0.9em; border-left: 1px solid var(--rule); }
+.lines span { display: block; padding-left: calc(var(--i) * var(--step, 1.1em) + var(--hang, 1em)); text-indent: calc(-1 * var(--hang, 1em)); }
+@media (max-width: 480px) { .wall, .lines { font-size: 0.78em; } .lines { --step: 0.65em; --hang: 0.6em; padding-left: 0.5em; } }
+.foot { margin-top: 3em; display: grid; gap: 0.3em; color: var(--muted); font-size: 0.75em; font-style: italic; }
+.foot p { margin: 0; }
+.foot a { display: inline; min-height: 0; padding: 0; color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
 </style>
 </head>
 <body>
 <main>
-  <div class="name">Understand Nietzsche</div>
-  <h1>The Works</h1>
-  <div class="sub">each sentence laid out by its grammar</div>
-  <span class="orn"></span>
   <section class="intro">
-    <p>Nietzsche’s sentences nest clause inside clause, and as printed they are hard to parse:</p>
+    <p class="say">Nietzsche’s sentences are hard to parse as printed:</p>
     <p class="wall">Is there not ground for suspecting that all philosophers, in so far as they have been dogmatists, have failed to understand women—</p>
-    <p>Here every sentence is broken where its grammar breaks, and what depends on a phrase sits indented under it:</p>
+    <p class="say">The same sentence, broken where its grammar breaks:</p>
     <p class="lines"><span style="--i:0">Is there not</span>
 <span style="--i:1">ground</span>
 <span style="--i:2">for suspecting</span>
@@ -69,11 +64,13 @@ a { min-height: 54px; display: grid; grid-template-columns: 1fr auto; gap: 0 0.6
 <span style="--i:3">have failed</span>
 <span style="--i:4">to understand</span>
 <span style="--i:5">women—</span></p>
-    <p>Arrow keys or space turn the page; on a phone, tap the right edge. The translations are in the public domain, and so is this site: if it goes down, <a href="https://github.com/jaxs-ribs/understandnietzsche">copy it</a> and put it up again.</p>
   </section>
   <a id="continue" class="continue" hidden></a>
   <ol id="list"></ol>
-  <div class="foot">Translations from the Complete Works, edited by Oscar Levy, via <a href="https://www.gutenberg.org/ebooks/author/779">Project Gutenberg</a>.</div>
+  <footer class="foot">
+    <p>→ or space turns the page. On a phone, tap the right edge.</p>
+    <p>The translations, edited by Oscar Levy, are public domain, from <a href="https://www.gutenberg.org/ebooks/author/779">Project Gutenberg</a>. So is this site: if it goes down, <a href="https://github.com/jaxs-ribs/understandnietzsche">copy it</a> and put it back up.</p>
+  </footer>
 </main>
 <script id="books" type="application/json">[{"slug": "birth-of-tragedy", "title": "The Birth of Tragedy; or, Hellenism and Pessimism", "year": "1872", "period": "Early", "words": 53231}, {"slug": "educational-institutions", "title": "On the Future of our Educational Institutions; Homer and Classical Philology", "year": "1872", "period": "Early", "words": 43266}, {"slug": "early-greek-philosophy", "title": "Early Greek Philosophy & Other Essays", "year": "1871–73", "period": "Early", "words": 47174}, {"slug": "thoughts-out-of-season-1", "title": "Thoughts out of Season, Part I", "year": "1873–76", "period": "Early", "words": 61230}, {"slug": "thoughts-out-of-season-2", "title": "Thoughts Out of Season, Part II", "year": "1874", "period": "Early", "words": 55028}, {"slug": "human-all-too-human-1", "title": "Human, All-Too-Human: A Book for Free Spirits, Part 1", "year": "1878", "period": "Middle", "words": 91417}, {"slug": "human-all-too-human-2", "title": "Human, All-Too-Human: A Book for Free Spirits, Part 2", "year": "1879–80", "period": "Middle", "words": 83818}, {"slug": "dawn-of-day", "title": "The Dawn of Day", "year": "1881", "period": "Middle", "words": 95059}, {"slug": "joyful-wisdom", "title": "The Joyful Wisdom (\"La Gaya Scienza\")", "year": "1882", "period": "Middle", "words": 80977}, {"slug": "zarathustra", "title": "Thus Spake Zarathustra: A Book for All and None", "year": "1883–85", "period": "Late", "words": 109011}, {"slug": "beyond-good-and-evil", "title": "Beyond Good and Evil", "year": "1886", "period": "Late", "words": 62013}, {"slug": "genealogy-of-morals", "title": "The Genealogy of Morals", "year": "1887", "period": "Late", "words": 55351}, {"slug": "case-of-wagner", "title": "The Case of Wagner", "year": "1888", "period": "Late", "words": 45647}, {"slug": "twilight-of-the-idols", "title": "The Twilight of the Idols; or, How to Philosophize with the Hammer. The Antichrist", "year": "1888", "period": "Late", "words": 69762}, {"slug": "ecce-homo", "title": "Ecce Homo", "year": "1888", "period": "Late", "words": 38418}, {"slug": "will-to-power-1", "title": "The Will to Power: An Attempted Transvaluation of All Values. Book I and II", "year": "notes, 1883–88", "period": "Late", "words": 84426}, {"slug": "will-to-power-2", "title": "The Will to Power: An Attempted Transvaluation of All Values. Book III and IV", "year": "notes, 1883–88", "period": "Late", "words": 98088}]</script>
 <script>
@@ -97,7 +94,7 @@ if (last && BOOKS.some((b) => b.slug === last.slug)) {
   c.href = last.slug + ".html";
   const done = get(last.slug + ":done");
   c.append(el("span", "k", "Continue reading"), el("b", null, last.title.replace(/[:;] .*$/, "").replace(/"(?=\w)/g, "“").replace(/"/g, "”")));
-  c.append(el("small", null, [last.where, last.n != null ? "§ " + last.n : "", done ? Math.round(done * 100) + "%" : ""].filter(Boolean).join(" · ")));
+  c.append(el("small", null, [last.where, last.n != null ? "§ " + last.n : "", done >= 0.01 ? Math.round(done * 100) + "%" : ""].filter(Boolean).join(" · ")));
   c.hidden = false;
 }
 const curly = (t) => t.replace(/"(?=\w)/g, "“").replace(/"/g, "”");
@@ -113,11 +110,11 @@ BOOKS.forEach((b) => {
   const t = el("span", "t");
   t.append(el("b", null, main));
   if (rest.length) t.append(el("em", "subtitle", rest.join(" · ").replace(/^or, /, "")));
-  const hours = Math.max(1, Math.round(b.words / 15000));   // at about 250 words a minute
-  t.append(el("small", null, `${b.year} · about ${hours} ${hours === 1 ? "hour" : "hours"}`));
+  const pages = Math.max(10, Math.round(b.words / 300 / 10) * 10);   // a printed page holds about 300 words
+  t.append(el("small", null, `${b.year} · ${pages} pages`));
   const read = get(b.slug + ":done");
-  a.append(t, el("span", "p", read ? Math.round(read * 100) + "%" : ""));
-  if (read) { const bar = el("span", "bar"), fill = el("i"); fill.style.width = (read * 100).toFixed(1) + "%"; bar.append(fill); a.append(bar); }
+  a.append(t, el("span", "p", read >= 0.01 ? Math.round(read * 100) + "%" : ""));
+  if (read >= 0.01) { const bar = el("span", "bar"), fill = el("i"); fill.style.width = (read * 100).toFixed(1) + "%"; bar.append(fill); a.append(bar); }
   li.append(a);
   list.append(li);
 });
