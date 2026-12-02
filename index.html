@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Understand Nietzsche</title>
+<meta name="description" content="Nietzsche’s books, every sentence laid out by its grammar.">
+<style>
+/* The shelf: every laid-out book (book.py writes the list into this page). Same type and paper
+   as the reader; made for the Daylight's paper-like screen. */
+@font-face { font-family: "Literata"; src: url("fonts/Literata[opsz,wght].ttf") format("truetype"); font-weight: 200 900; font-style: normal; font-display: block; }
+@font-face { font-family: "Literata"; src: url("fonts/Literata-Italic[opsz,wght].ttf") format("truetype"); font-weight: 200 900; font-style: italic; font-display: block; }
+:root {
+  --paper: #f7f5ef; --ink: #161514; --muted: #3a3733; --faint: #3a3733; --rule: rgba(22, 21, 20, 0.22); --accent: #6b2318;
+  font-family: "Literata", "Iowan Old Style", Charter, Georgia, serif; font-optical-sizing: auto;
+}
+:root[data-theme="dark"] { --paper: #121110; --ink: #ece7db; --muted: #cfc8b9; --faint: #cfc8b9; --rule: rgba(236, 231, 219, 0.24); --accent: #d9a08c; color-scheme: dark; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-size: 20px; line-height: 1.4; -webkit-tap-highlight-color: transparent; }
+main { max-width: 38rem; margin: 0 auto; padding: max(48px, env(safe-area-inset-top)) max(24px, 4vw) 56px; }
+.name { font-variant-caps: all-small-caps; letter-spacing: 0.16em; color: var(--muted); font-size: 1em; text-align: center; }
+h1 { font-weight: 500; font-size: 2em; line-height: 1.15; margin: 0.25em 0 0.2em; text-align: center; letter-spacing: 0.005em; }
+.sub { text-align: center; font-style: italic; color: var(--muted); font-size: 0.85em; }
+.orn { display: block; width: 2.4em; height: 1px; background: var(--ink); opacity: 0.5; margin: 1.6em auto 1.8em; }
+ol { list-style: none; padding: 0; margin: 0; }
+li { border-top: 1px solid var(--rule); }
+li:last-child { border-bottom: 1px solid var(--rule); }
+li.period { border: 0; padding: 1.6em 0 0.5em; font-variant-caps: all-small-caps; letter-spacing: 0.14em; font-size: 0.9em; color: var(--muted); }
+li.period + li { border-top: 1px solid var(--ink); }
+a { min-height: 54px; display: grid; grid-template-columns: 1fr auto; gap: 0 0.6em; align-items: baseline; padding: 0.85em 0; color: inherit; text-decoration: none; }
+.n { color: var(--faint); font-size: 0.8em; font-variant-numeric: oldstyle-nums; }
+.t { min-width: 0; }
+.t b { font-weight: 500; }
+.t .subtitle { display: block; font-size: 0.8em; color: var(--muted); }
+.t small { display: block; color: var(--muted); font-size: 0.78em; margin-top: 0.25em; font-variant-numeric: oldstyle-nums; }
+.p { color: var(--ink); font-size: 0.8em; font-variant-numeric: oldstyle-nums; white-space: nowrap; }
+.bar { grid-column: 1 / 3; height: 2px; background: var(--rule); margin-top: 0.6em; position: relative; }
+.bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--ink); }
+.continue { display: block; margin: 0 0 1.6em; padding: 0.9em 1em; border: 1px solid var(--ink); border-radius: 10px; }
+.continue .k { display: block; font-variant-caps: all-small-caps; letter-spacing: 0.12em; color: var(--muted); font-size: 0.8em; }
+.continue b { font-weight: 500; font-size: 1.1em; }
+.continue small { display: block; color: var(--muted); font-style: italic; font-size: 0.8em; margin-top: 0.2em; }
+
+.hook { margin: 2.2em 0 0; display: grid; gap: 0.6em; }
+.label { font-variant-caps: all-small-caps; letter-spacing: 0.14em; font-size: 0.8em; color: var(--muted); }
+.wall { margin: 0 0 1.6em; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.lines { margin: 0; line-height: 1.5; }
+.lines span { display: block; padding-left: calc(var(--i) * 1.1em); text-indent: -0.6em; margin-left: 0.6em; }
+.about { margin: 2.2em 0 0; display: grid; gap: 0.8em; color: var(--muted); font-size: 0.9em; }
+.about p { margin: 0; }
+.about a, .foot a { display: inline; min-height: 0; padding: 0; color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+kbd { font-family: inherit; font-size: 0.85em; border: 1px solid var(--rule); border-radius: 4px; padding: 0 0.3em; }
+h1 { font-size: 2.2em; }
+.foot { margin-top: 2em; text-align: center; color: var(--muted); font-size: 0.78em; font-style: italic; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Understand Nietzsche</h1>
+  <section class="hook">
+    <div class="label">As printed</div>
+    <p class="wall">Supposing that Truth is a woman—what then? Is there not ground for suspecting that all philosophers, in so far as they have been dogmatists, have failed to understand women—that the terrible seriousness and clumsy importunity with which they have usually paid their addresses to Truth, have been unskilled and unseemly methods for winning a woman?</p>
+    <div class="label">In lines</div>
+    <p class="lines"><span style="--i:0">Supposing</span>
+<span style="--i:1">that Truth is a woman—what then?</span>
+<span style="--i:0">Is there not</span>
+<span style="--i:1">ground</span>
+<span style="--i:2">for suspecting</span>
+<span style="--i:3">that all philosophers,</span>
+<span style="--i:4">in so far as they have been dogmatists,</span>
+<span style="--i:3">have failed</span>
+<span style="--i:4">to understand</span>
+<span style="--i:5">women—</span>
+<span style="--i:1">that the terrible seriousness</span>
+<span style="--i:0">and</span>
+<span style="--i:1">clumsy importunity</span>
+<span style="--i:2">with which they have usually paid</span>
+<span style="--i:3">their addresses</span>
+<span style="--i:3">to Truth,</span>
+<span style="--i:0">have been</span>
+<span style="--i:2">unskilled</span>
+<span style="--i:1">and</span>
+<span style="--i:2">unseemly</span>
+<span style="--i:1">methods for winning</span>
+<span style="--i:2">a woman?</span></p>
+  </section>
+  <section class="about">
+    <p>Every sentence of his books, laid out like this. <kbd>→</kbd> or <kbd>space</kbd> turns the page, <kbd>t</kbd> switches to plain text. On a phone, tap the right edge.</p>
+    <p>The translations are in the public domain, and so is this site. If it goes down, <a href="https://github.com/jaxs-ribs/understandnietzsche">copy it</a> and put it up again.</p>
+  </section>
+  <span class="orn"></span>
+  <a id="continue" class="continue" hidden></a>
+  <ol id="list"></ol>
+  <div class="foot">Translations from the Complete Works, edited by Oscar Levy, via <a href="https://www.gutenberg.org/ebooks/author/779">Project Gutenberg</a>.</div>
+</main>
+<script id="books" type="application/json">[{"slug": "birth-of-tragedy", "title": "The Birth of Tragedy; or, Hellenism and Pessimism", "year": "1872", "period": "Early", "words": 53231}, {"slug": "educational-institutions", "title": "On the Future of our Educational Institutions; Homer and Classical Philology", "year": "1872", "period": "Early", "words": 43266}, {"slug": "early-greek-philosophy", "title": "Early Greek Philosophy & Other Essays", "year": "1871–73", "period": "Early", "words": 47174}, {"slug": "thoughts-out-of-season-1", "title": "Thoughts out of Season, Part I", "year": "1873–76", "period": "Early", "words": 61230}, {"slug": "thoughts-out-of-season-2", "title": "Thoughts Out of Season, Part II", "year": "1874", "period": "Early", "words": 55028}, {"slug": "human-all-too-human-1", "title": "Human, All-Too-Human: A Book for Free Spirits, Part 1", "year": "1878", "period": "Middle", "words": 91417}, {"slug": "human-all-too-human-2", "title": "Human, All-Too-Human: A Book for Free Spirits, Part 2", "year": "1879–80", "period": "Middle", "words": 83818}, {"slug": "dawn-of-day", "title": "The Dawn of Day", "year": "1881", "period": "Middle", "words": 95059}, {"slug": "joyful-wisdom", "title": "The Joyful Wisdom (\"La Gaya Scienza\")", "year": "1882", "period": "Middle", "words": 80977}, {"slug": "zarathustra", "title": "Thus Spake Zarathustra: A Book for All and None", "year": "1883–85", "period": "Late", "words": 109011}, {"slug": "beyond-good-and-evil", "title": "Beyond Good and Evil", "year": "1886", "period": "Late", "words": 62013}, {"slug": "genealogy-of-morals", "title": "The Genealogy of Morals", "year": "1887", "period": "Late", "words": 55351}, {"slug": "case-of-wagner", "title": "The Case of Wagner", "year": "1888", "period": "Late", "words": 45647}, {"slug": "twilight-of-the-idols", "title": "The Twilight of the Idols; or, How to Philosophize with the Hammer. The Antichrist", "year": "1888", "period": "Late", "words": 69762}, {"slug": "ecce-homo", "title": "Ecce Homo", "year": "1888", "period": "Late", "words": 38418}, {"slug": "will-to-power-1", "title": "The Will to Power: An Attempted Transvaluation of All Values. Book I and II", "year": "notes, 1883–88", "period": "Late", "words": 84426}, {"slug": "will-to-power-2", "title": "The Will to Power: An Attempted Transvaluation of All Values. Book III and IV", "year": "notes, 1883–88", "period": "Late", "words": 98088}]</script>
+<script>
+"use strict";
+const BOOKS = JSON.parse(document.getElementById("books").textContent) || [];
+/* settings kept by an earlier version under their old names move to these */
+try {
+  for (const k of ["mode", "size", "theme", "last", "seen"]) {
+    const old = localStorage.getItem("cascade:" + k);
+    if (old != null && localStorage.getItem("reader:" + k) == null) localStorage.setItem("reader:" + k, k === "mode" && old === '"cascade"' ? '"lines"' : old);
+  }
+} catch {}
+const get = (key) => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
+document.documentElement.dataset.theme = get("reader:theme") || "light";
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const list = document.getElementById("list");
+/* the book read last, where it was left: one tap back into it */
+const last = get("reader:last");
+if (last && BOOKS.some((b) => b.slug === last.slug)) {
+  const c = document.getElementById("continue");
+  c.href = last.slug + ".html";
+  const done = get(last.slug + ":done");
+  c.append(el("span", "k", "Continue reading"), el("b", null, last.title.replace(/[:;] .*$/, "").replace(/"(?=\w)/g, "“").replace(/"/g, "”")));
+  c.append(el("small", null, [last.where, last.n != null ? "§ " + last.n : "", done ? Math.round(done * 100) + "%" : ""].filter(Boolean).join(" · ")));
+  c.hidden = false;
+}
+const curly = (t) => t.replace(/"(?=\w)/g, "“").replace(/"/g, "”");
+let period = null;
+BOOKS.forEach((b) => {
+  if (b.period !== period) {
+    period = b.period;
+    list.append(el("li", "period", period + " works"));
+  }
+  const li = el("li"), a = el("a");
+  a.href = b.slug + ".html";
+  const [main, ...rest] = curly(b.title).split(/[:;] /);  // "Thus Spake Zarathustra: A Book for All and None"
+  const t = el("span", "t");
+  t.append(el("b", null, main));
+  if (rest.length) t.append(el("em", "subtitle", rest.join(" · ").replace(/^or, /, "")));
+  const hours = Math.max(1, Math.round(b.words / 15000));   // at about 250 words a minute
+  t.append(el("small", null, `${b.year} · about ${hours} ${hours === 1 ? "hour" : "hours"}`));
+  const read = get(b.slug + ":done");
+  a.append(t, el("span", "p", read ? Math.round(read * 100) + "%" : ""));
+  if (read) { const bar = el("span", "bar"), fill = el("i"); fill.style.width = (read * 100).toFixed(1) + "%"; bar.append(fill); a.append(bar); }
+  li.append(a);
+  list.append(li);
+});
+</script>
+</body>
+</html>
